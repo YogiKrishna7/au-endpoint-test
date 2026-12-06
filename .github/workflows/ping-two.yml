@@ -1,0 +1,15 @@
+name: Ping Exams and Results Endpoints
+
+on:
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Test exams and results endpoints
+        run: |
+          for url in "https://exams.andhrauniversity.edu.in/" "https://results.andhrauniversity.edu.in/"; do
+            echo "=== Testing $url ==="
+            curl -i -sS -m 15 -A "Mozilla/5.0" "$url" | head -n 15 || echo "Failed or timed out: $url"
+          done
