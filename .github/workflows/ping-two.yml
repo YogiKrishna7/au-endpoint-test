@@ -21,4 +21,6 @@ jobs:
         run: pip install requests beautifulsoup4
 
       - name: Run ping test
+        env:
+          PROXY_URL: ${{ secrets.PROXY_URL }}
         run: python ping_au.py
