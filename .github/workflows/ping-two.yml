@@ -1,4 +1,4 @@
-name: Ping Exams and Results Endpoints
+name: Ping AU Exam Site
 
 on:
   workflow_dispatch:
@@ -6,10 +6,19 @@ on:
 jobs:
   ping:
     runs-on: ubuntu-latest
+    timeout-minutes: 2
+
     steps:
-      - name: Test exams and results endpoints
-        run: |
-          for url in "https://exams.andhrauniversity.edu.in/" "https://results.andhrauniversity.edu.in/"; do
-            echo "=== Testing $url ==="
-            curl -i -sS -m 15 -A "Mozilla/5.0" "$url" | head -n 15 || echo "Failed or timed out: $url"
-          done
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install requests beautifulsoup4
+
+      - name: Run ping test
+        run: python ping_au.py
